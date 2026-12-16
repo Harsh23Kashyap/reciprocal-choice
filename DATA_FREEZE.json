@@ -1,0 +1,15 @@
+{
+  "rows": 1000,
+  "dev": 500,
+  "test": 500,
+  "upstream_code": "ffc22c6352f41ae1519c370564c9f4cb993fed75",
+  "dataset_mirror": "0d59e0efc834004be53ba7569a7793ea8fb13741",
+  "source_citation": "Roemmele, Bejan and Gordon (2011), COPA",
+  "original_acquisition_failure": "USC HTTPS certificate expired; verification was not bypassed. Pinned third-party mirror used, not independently byte-matched against inaccessible USC archive.",
+  "raw_sha256": {
+    "copa-dev.xml": "6251d7d99de4cbc6a2c3323923213e5e73071d286039b97a0908736e2be093bc",
+    "copa-test.xml": "640824681bde78a7592726504d7d9bab294e5de26072d973307fa80d34919d92"
+  },
+  "prepared_sha256": "09be369f0a86a7664067c693f8976afa8b5ab8835714f931282acae66ae748c7",
+  "license_boundary": "Mirror contains no explicit license grant; raw XML/private prepared text stay private. Public app may quote a small attributed hash-selected illustrative subset; full release publishes numeric scores/IDs only."
+}

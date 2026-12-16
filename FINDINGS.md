@@ -1,0 +1,13 @@
+# Reciprocal Choice — actual first findings
+
+All9,984uniqueGPT2smallCPUscoringcalls completed in one frozen run after64865ce. All1,000COPAquestions scored;500dev/500test. No outcomes inspected beforeterminal. Firstoutputretained. Ownfirstdummycheckpasses/all1,000transforms matchpinnedsource. Independent9,984Decimal sums/1,000predictions/80curvepointchecks passed. Freshsamecodeaggregation including5,000bootstrap samples identical; notindependentmodelinference.
+
+Developmentpartialreproduction: LM305/500, AVG316/500, DCPMI314/500, domainonly282/500 exactly match paperTable6GPT2smallcounts. ReverseLM316/500 also matches Table5. ColonPMI320/500 retained. No othermodel/dataset/fullbenchmarkclaim. TestforwardDCPMI341/500,reverseLM339/500.
+
+Registeredprimarytop250test: reciprocal192/250(76.8%), forwardmargin186/250(74.4%), +2.4percentagepoints; 95%questionbootstrap[-2.0,+8.4]pp includeszero. Acceptedsetoverlap162; differentselection, fixedforwardpredictions. Strongreverse-marginselector(sameforwardpredictor)165/250; rawLMmargin181/250. Reciprocalaccepted58wrong,not asafethreshold.334testquestionsagreebut77ofthoseforwardanswerswrong;166disagreewith82forwarderrors. Agreementnottruth. No gaincertainty/causalunderstanding claim.
+
+Frozenanalyzeromittedregisteredseparatereverse-predictingqueueandrelation-specificdescriptives. Completedafterprimaryknownincomplete_registered_metrics.py/registered-descriptive-completion.json, withoutrewritingfirstanalysis. Reversepredictorownmarginqueue179/250; relationcauseforwarderrors87/reverse82, effectforward72/reverse79, each250questions. This is disclosedendpointcompletion, notnewprimary.
+
+USCHTTPSexpiredcertificate notbypassed; pinnedsecurethirdpartymirrororiginalbytecorrespondenceunverified. RawXMLandfullpreparedtext/privateper-tokenlogsstayprivate; fourhash-selectedattributedquotationsandnumericoutputsarepublicprojection. Upstreamnolicense,no sourcecodecopiedpublic. Model/source/datafullpinsinprotocol. CPUfloat32logits/float64logsumexp differsoriginalGPUfloat32CE; unknownpretrainingoverlap. Studyconditionalononepretrainedmodelandbenchmark.
+
+UIscaffoldingwaspreparedduringliveinferencebeforethisscientificseal; claim-bearingheroandactualprojectionfollowedterminalanalysis. Allfrozenprotocol/scoringfilesunchanged. Public19fileandprivate22file seals nowprotectoriginalsources/evidence; UIcannotoverwrite firstoutcomes. NoGmail/outreach.

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "saved_unique_token_calls": 9984,
+  "decimal_token_sums_checked": 9984,
+  "questions": 1000,
+  "selector_curve_points": 80,
+  "primary_arithmetic_checked": true,
+  "scope": "Independent saved-token aggregation, score and ranking arithmetic; not independent inference or original dataset mirror correspondence."
+}

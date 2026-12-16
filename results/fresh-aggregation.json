@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "all_analysis_fields_equal": true,
+  "bootstrap_replicates_replayed": 5000,
+  "no_new_model_inference": true,
+  "first_analysis_sha256": "be3e22bf5f61fcc787e35651f296f31aa8a496966ec5183e1adaaa1104de906d"
+}

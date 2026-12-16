@@ -1,0 +1,161 @@
+{
+  "provenance": "Added after primary known to complete registered separate reverse-predicting queue and relation-specific endpoints; no scoring/ranking or first analysis changed.",
+  "splits": {
+    "dev": {
+      "reverse_predicting_margin_queue": [
+        {
+          "coverage": 10,
+          "accepted": 50,
+          "correct": 37,
+          "precision": 0.74
+        },
+        {
+          "coverage": 20,
+          "accepted": 100,
+          "correct": 67,
+          "precision": 0.67
+        },
+        {
+          "coverage": 30,
+          "accepted": 150,
+          "correct": 97,
+          "precision": 0.6466666666666666
+        },
+        {
+          "coverage": 40,
+          "accepted": 200,
+          "correct": 130,
+          "precision": 0.65
+        },
+        {
+          "coverage": 50,
+          "accepted": 250,
+          "correct": 168,
+          "precision": 0.672
+        },
+        {
+          "coverage": 60,
+          "accepted": 300,
+          "correct": 198,
+          "precision": 0.66
+        },
+        {
+          "coverage": 70,
+          "accepted": 350,
+          "correct": 230,
+          "precision": 0.6571428571428571
+        },
+        {
+          "coverage": 80,
+          "accepted": 400,
+          "correct": 260,
+          "precision": 0.65
+        },
+        {
+          "coverage": 90,
+          "accepted": 450,
+          "correct": 288,
+          "precision": 0.64
+        },
+        {
+          "coverage": 100,
+          "accepted": 500,
+          "correct": 316,
+          "precision": 0.632
+        }
+      ],
+      "relations": {
+        "cause": {
+          "count": 250,
+          "forward_dcpmi_errors": 97,
+          "reverse_lm_errors": 94,
+          "disagreements": 103
+        },
+        "effect": {
+          "count": 250,
+          "forward_dcpmi_errors": 89,
+          "reverse_lm_errors": 90,
+          "disagreements": 77
+        }
+      }
+    },
+    "test": {
+      "reverse_predicting_margin_queue": [
+        {
+          "coverage": 10,
+          "accepted": 50,
+          "correct": 36,
+          "precision": 0.72
+        },
+        {
+          "coverage": 20,
+          "accepted": 100,
+          "correct": 71,
+          "precision": 0.71
+        },
+        {
+          "coverage": 30,
+          "accepted": 150,
+          "correct": 110,
+          "precision": 0.7333333333333333
+        },
+        {
+          "coverage": 40,
+          "accepted": 200,
+          "correct": 141,
+          "precision": 0.705
+        },
+        {
+          "coverage": 50,
+          "accepted": 250,
+          "correct": 179,
+          "precision": 0.716
+        },
+        {
+          "coverage": 60,
+          "accepted": 300,
+          "correct": 210,
+          "precision": 0.7
+        },
+        {
+          "coverage": 70,
+          "accepted": 350,
+          "correct": 248,
+          "precision": 0.7085714285714285
+        },
+        {
+          "coverage": 80,
+          "accepted": 400,
+          "correct": 276,
+          "precision": 0.69
+        },
+        {
+          "coverage": 90,
+          "accepted": 450,
+          "correct": 310,
+          "precision": 0.6888888888888889
+        },
+        {
+          "coverage": 100,
+          "accepted": 500,
+          "correct": 339,
+          "precision": 0.678
+        }
+      ],
+      "relations": {
+        "cause": {
+          "count": 250,
+          "forward_dcpmi_errors": 87,
+          "reverse_lm_errors": 82,
+          "disagreements": 81
+        },
+        "effect": {
+          "count": 250,
+          "forward_dcpmi_errors": 72,
+          "reverse_lm_errors": 79,
+          "disagreements": 85
+        }
+      }
+    }
+  }
+}

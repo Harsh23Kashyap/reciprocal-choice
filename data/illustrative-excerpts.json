@@ -1,0 +1,41 @@
+{
+  "example_ids": [
+    640,
+    841,
+    946,
+    624
+  ],
+  "excerpts": {
+    "640": {
+      "premise": "The raccoon ransacked the garbage can.",
+      "choices": [
+        "There was cardboard in the garbage can.",
+        "The lid was off the garbage can."
+      ]
+    },
+    "841": {
+      "premise": "The homeowner requested that an exterminator come to his house.",
+      "choices": [
+        "He discovered rats in the basement.",
+        "He kept an ant farm in his room."
+      ]
+    },
+    "946": {
+      "premise": "The woman clutched her throat.",
+      "choices": [
+        "She swallowed her food.",
+        "She choked on her food."
+      ]
+    },
+    "624": {
+      "premise": "The court upheld the controversial ruling.",
+      "choices": [
+        "A riot broke loose in front of the courthouse.",
+        "A couple exchanged vows in front of the courthouse."
+      ]
+    }
+  },
+  "selection": "Lowest SHA256(reciprocal-choice-example-v1|numericID), no outcome filtering",
+  "attribution": "Roemmele, Bejan and Gordon (2011), COPA; pinned drwiner/COPA mirror",
+  "quoted_words": 82
+}

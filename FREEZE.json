@@ -1,0 +1,20 @@
+{
+  "files": {
+    "PROTOCOL.md": "5ab4aea80e5ab3ea72961b47b33d601e18e5824912fb1d4bacc7392fd2e6b74f",
+    "prepare.py": "3888903537d35585e48fcb5e373ece5b6e2b8e31fffc61a46c8c5446d2b4f94f",
+    "model_scores.py": "ae1d28347ea95e9f6f6b981d118da7ad698480c2d6ae99571b91926def5d74fb",
+    "run_first.py": "fa16ed287c2529d77a6bafb20eb5a9bc09feb52f28e9f3b45725f2d1057298ef",
+    "analyze.py": "4dd394d9d2cb703bb1ff0babbfc0bd5142a9e8c43537d649bb8d8e9d57194ab6",
+    "preflight.py": "962d19e6e7e87d2f29326b8217dd6b05ba2f649caf05db3c3e04294f477a28cf",
+    "requirements.txt": "691eefd6e6c35ae7290dbeb5a4ad1e579830a6fbbe75fbe243531e3e81e2f7e0",
+    "DATA_FREEZE.json": "e9e7d8cf02e09f48de3035978c75d5df82a6570499e69c54e6ffc7cb23d10c78",
+    "PREFLIGHT.json": "e02e2b9e66e96e39169fb4ad2030a5d6bc40ec3fd0d6c4d13bbe1126b32800f8",
+    "IDENTITY.json": "ae730b96943a888fefad9077908ddbb044e95266367d219cf01666437a502608",
+    "SOURCE_READING.md": "89618bb56ee64b93e379eb332a83162c75139630936e076bd799e90bd5a8a626",
+    "data/prepared-private.json": "09be369f0a86a7664067c693f8976afa8b5ab8835714f931282acae66ae748c7"
+  },
+  "before_benchmark_inference": true,
+  "maximum_unique_calls": 9984,
+  "device": "cpu",
+  "original_first_preparation_failure": "qa/first-preparation-failure.txt"
+}

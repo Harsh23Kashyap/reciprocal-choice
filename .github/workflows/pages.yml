@@ -1,0 +1,49 @@
+name: Validate evidence and publish reciprocal review desk
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check saved evidence and runtime
+        run: |
+          node --check site/app.js
+          node --check site/presentation.js
+          python validate_release.py
+          git diff --exit-code -- results/independent-validation.json
+          python scripts/build_site.py
+          git diff --exit-code -- SITE_MANIFEST.json site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Wait for artifact metadata visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$count" -gt 0 ]; then exit 0; fi
+            sleep 3
+          done
+          echo "Pages artifact metadata remained unavailable"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment

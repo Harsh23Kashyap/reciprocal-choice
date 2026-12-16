@@ -1,0 +1,24 @@
+{
+  "files": {
+    "PROTOCOL.md": "5ab4aea80e5ab3ea72961b47b33d601e18e5824912fb1d4bacc7392fd2e6b74f",
+    "SOURCE_READING.md": "89618bb56ee64b93e379eb332a83162c75139630936e076bd799e90bd5a8a626",
+    "prepare.py": "3888903537d35585e48fcb5e373ece5b6e2b8e31fffc61a46c8c5446d2b4f94f",
+    "model_scores.py": "ae1d28347ea95e9f6f6b981d118da7ad698480c2d6ae99571b91926def5d74fb",
+    "run_first.py": "fa16ed287c2529d77a6bafb20eb5a9bc09feb52f28e9f3b45725f2d1057298ef",
+    "analyze.py": "4dd394d9d2cb703bb1ff0babbfc0bd5142a9e8c43537d649bb8d8e9d57194ab6",
+    "preflight.py": "962d19e6e7e87d2f29326b8217dd6b05ba2f649caf05db3c3e04294f477a28cf",
+    "requirements.txt": "691eefd6e6c35ae7290dbeb5a4ad1e579830a6fbbe75fbe243531e3e81e2f7e0",
+    "DATA_FREEZE.json": "e9e7d8cf02e09f48de3035978c75d5df82a6570499e69c54e6ffc7cb23d10c78",
+    "PREFLIGHT.json": "e02e2b9e66e96e39169fb4ad2030a5d6bc40ec3fd0d6c4d13bbe1126b32800f8",
+    "FREEZE.json": "1ecb52fab9bdf6785c78240d11fabd7bd298712e7f136d43237afbcf93c2dfaf",
+    "validate.py": "c3bbb87c759a834817475533fb8aa891664792dc7f4b129b2aa2c8b2b7146977",
+    "complete_registered_metrics.py": "9417e503dd00254b4373e97729e3e69ce7a77d1206eae03eea7b2495c83efe5a",
+    "data/illustrative-excerpts.json": "961c27a71a358221832acaf982dd3c175b3f1a81d02f081d598b2b44eaf909a6",
+    "results/first-scores.json": "721b63a1d4381010f224756c645ea88d0062a48f718f359a332b2bd0464a1597",
+    "results/first-analysis.json": "be3e22bf5f61fcc787e35651f296f31aa8a496966ec5183e1adaaa1104de906d",
+    "results/independent-validation.json": "8b82b2d2b9541b35b6a14616101c7e6fdd42647968d1b3d848ae20d489c88cb6",
+    "results/fresh-aggregation.json": "540e0879b22b9fc3dea16e10dc2464aea1f5adb57de8ac2ed6895b81b7a7fd39",
+    "results/registered-descriptive-completion.json": "b5fc972ae6e9f0507080d0da4daf111e66e6e1b1911dbfb75af0d5e7fc91c3cb"
+  },
+  "scope": "19 public scientific/evidence files; private raw/prepared text and token logs have a separate seal. Original freeze preserved."
+}

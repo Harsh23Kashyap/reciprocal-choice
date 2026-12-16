@@ -1,0 +1,290 @@
+<a class="skip" href="#review-title">Skip to review desk</a>
+<header>
+  <a href="#">Reciprocal Choice</a>
+  <nav aria-label="Main">
+    <a href="#review-title">Open the desk</a><a href="#evidence">Study notes</a
+    ><button id="theme" aria-label="Switch color theme">Light / dark</button>
+  </nav>
+</header>
+<main id="ui-content">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">A study related to Yejin Choi’s coauthored work</p>
+      <h1 data-editable>Six more correct.<br />Still uncertain.</h1>
+      <p>
+        Read the same causal question in two directions. Then ask whether their
+        agreement helps pick which answers need a second look.
+      </p>
+      <a class="cta" href="#review-title">Try the saved-score desk ↗</a>
+      <p class="eyebrow">Harsh Kashyap · GPT-2 / COPA</p>
+    </div>
+    <aside class="hero-proof">
+      <span class="eyebrow">Registered test · 250 of 500 accepted</span
+      ><strong id="primary-number">Result loading</strong>
+      <p id="primary-text">
+        The registered comparison is loaded from verified saved evidence.
+      </p>
+      <p class="muted">
+        Same forward predictions. Different questions accepted.
+      </p>
+    </aside>
+  </section>
+  <div id="load-status" role="status">Checking saved evidence…</div>
+  <div id="load-error" class="notice" hidden>
+    <p id="load-error-text"></p>
+    <button id="retry">Retry evidence</button>
+  </div>
+  <section id="desk" class="desk" aria-labelledby="review-title" hidden>
+    <div class="desk-heading">
+      <div>
+        <p class="eyebrow">An application of the scoring study</p>
+        <h2 id="review-title" tabindex="-1">Build a review queue.</h2>
+      </div>
+      <span class="eyebrow">Saved scores, not live inference</span>
+    </div>
+    <div class="segments" role="group" aria-label="Evaluation split">
+      <button data-split="test" aria-pressed="true">
+        Held-out test · primary</button
+      ><button data-split="dev">Development · source check</button>
+    </div>
+    <p class="source-state" id="split-note"></p>
+    <div class="queue-controls">
+      <div class="segments" role="group" aria-label="Review ranking">
+        <button data-selector="reciprocal" aria-pressed="true">
+          Reciprocal agreement</button
+        ><button data-selector="forward_margin">Forward margin</button
+        ><button data-selector="reverse_margin">Reverse margin</button
+        ><button data-selector="forward_lm_margin">Raw LM margin</button>
+      </div>
+      <label for="budget"
+        >Accept <output id="coverage-label">50%</output> of the selected
+        split</label
+      ><input
+        id="budget"
+        type="range"
+        min="10"
+        max="100"
+        step="10"
+        value="50"
+      />
+      <div class="queue-numbers" id="queue-numbers" role="status"></div>
+      <p class="chart-note">
+        Every queue uses the same forward domain-PMI answer. Only the ranking
+        changes. The ordinary margin controls remain available.
+      </p>
+    </div>
+    <div class="workspace">
+      <aside class="picker">
+        <div>
+          <label for="case-search">Find a question ID</label
+          ><input id="case-search" type="search" placeholder="e.g. 601" />
+          <p id="search-status" class="source-state" role="status"></p>
+        </div>
+        <div>
+          <label for="case-id">Saved question</label
+          ><select id="case-id" size="7"></select>
+        </div>
+      </aside>
+      <div class="case">
+        <div class="case-head">
+          <h3 id="case-title"></h3>
+          <span id="case-state" class="status-pill"></span>
+        </div>
+        <p id="question-text" class="question-text"></p>
+        <ol id="answer-options" aria-label="Candidate answers"></ol>
+        <p class="source-state" id="text-status"></p>
+        <button id="source-load">Load original question from source</button>
+        <p class="source-state" id="source-load-status" role="status"></p>
+        <div class="segments" role="group" aria-label="Scoring direction">
+          <button data-direction="forward" aria-pressed="true">
+            Question → answer</button
+          ><button data-direction="reverse">Answer → question</button>
+        </div>
+        <div class="flow" id="flow">
+          <div class="flow-node">
+            <small id="flow-left-label"></small>
+            <p id="flow-left"></p>
+          </div>
+          <svg
+            viewBox="0 0 50 30"
+            role="img"
+            aria-label="Read the conditional probability in the selected direction"
+          >
+            <path d="M2 15H45M35 5L45 15L35 25" fill="none" stroke-width="2" />
+          </svg>
+          <div class="flow-node">
+            <small id="flow-right-label"></small>
+            <p id="flow-right"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="play">Play the reading</button
+          ><button id="step">Next explanation</button
+          ><button id="reset">Reset explanation</button
+          ><output id="step-status" role="status"></output>
+        </div>
+        <div class="segments methods" role="group" aria-label="Scoring method">
+          <button data-method="dcpmi" aria-pressed="true">Domain PMI</button
+          ><button data-method="lm">Log probability</button
+          ><button data-method="avg">Per-token average</button
+          ><button data-method="pmi">Colon PMI</button
+          ><button data-method="unconditional">Domain only</button>
+        </div>
+        <p class="equation" id="score-explanation"></p>
+        <div class="table-wrap">
+          <table class="score-table">
+            <caption class="source-state">
+              Natural-log scores; larger wins. These are not probabilities of
+              correctness.
+            </caption>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Conditional</th>
+                <th>Domain</th>
+                <th>Chosen score</th>
+              </tr>
+            </thead>
+            <tbody id="score-rows"></tbody>
+          </table>
+        </div>
+        <p id="case-verdict" class="verdict" role="status"></p>
+        <details class="review-notes">
+          <summary>Write or export a review</summary>
+          <label for="note">Your note for this question</label
+          ><textarea id="note" rows="3" maxlength="3000"></textarea>
+          <div class="actions">
+            <button id="save-note">Save note locally</button
+            ><button id="clear-note">Clear note</button
+            ><button id="undo-note" hidden>Undo clear</button
+            ><button data-export="txt">Export text</button
+            ><button data-export="json">Export JSON</button
+            ><button data-export="html">Export HTML</button>
+          </div>
+          <p id="note-status" role="status"></p>
+        </details>
+      </div>
+    </div>
+    <div class="charts">
+      <figure>
+        <h3>Accuracy at the same workload</h3>
+        <div id="curve"></div>
+        <figcaption class="chart-note">
+          Fixed test set. All rankings retain forward domain-PMI predictions.
+          This replay does not certify an error bound.
+        </figcaption>
+      </figure>
+      <figure>
+        <h3>What changes when views disagree?</h3>
+        <div id="agreement-chart"></div>
+        <figcaption class="chart-note">
+          Agreement is a diagnostic, not evidence that an answer is true. Both
+          views share the same pretrained model.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="evidence">
+    <p class="eyebrow">Read further</p>
+    <h2>The method, and its limits.</h2>
+    <details>
+      <summary>The registered question and strongest ordinary control</summary>
+      <p id="primary-detail"></p>
+      <p>
+        Unlabeled development scores set the two margin scales. The reciprocal
+        ranking places agreeing predictions first, then ranks by the smaller
+        scaled margin. The primary endpoint was fixed at 50% test coverage
+        before scoring; other budget settings remain secondary.
+      </p>
+    </details>
+    <details>
+      <summary>What was reproduced, and what was extended</summary>
+      <p>
+        Holtzman, West, Shwartz, Choi and Zettlemoyer introduced
+        domain-conditional PMI and studied reversing causal scoring. Those are
+        the source methods, not inventions of this project. This study adds a
+        fixed-budget review ranking that combines the two views, with matched
+        single-view controls.
+      </p>
+      <p id="reproduction"></p>
+      <p>
+        Only GPT-2 small and COPA were run. Other models, datasets, contextual
+        calibration, few-shot experiments and broad causal understanding were
+        not reproduced.
+      </p>
+    </details>
+    <details>
+      <summary>Data, arithmetic checks and uncertainty</summary>
+      <p>
+        All 500 development and 500 held-out test questions were scored. The
+        original USC download failed certificate verification; the pinned secure
+        mirror could not be independently byte-matched to that unavailable
+        archive. Full raw source files are not bundled here. The source button
+        loads the pinned XML on demand and checks its SHA-256 before displaying
+        it.
+      </p>
+      <p>
+        Input transformations matched the reviewed source for all 1,000
+        questions. A separate checker re-aggregates saved token log scores and
+        verifies every prediction and queue point. This checks saved-score
+        arithmetic, not independent model inference. CPU model logits use
+        float32, with float64 log-sum-exp and aggregation; the original used GPU
+        float32 cross-entropy.
+      </p>
+      <p>
+        The 95% interval resamples test questions 5,000 times with both queues
+        recomputed in each sample. It describes uncertainty within this
+        benchmark and fixed model, not deployment safety or model-seed
+        variation. Pretraining overlap with COPA is unknown.
+      </p>
+    </details>
+    <p class="links">
+      <a href="https://aclanthology.org/2021.emnlp-main.564/"
+        >Read the source paper ↗</a
+      ><a href="https://github.com/Harsh23Kashyap/reciprocal-choice"
+        >Code and saved results ↗</a
+      ><a href="https://github.com/drwiner/COPA">Pinned dataset mirror ↗</a>
+    </p>
+  </section>
+</main>
+<footer>
+  <span>Reciprocal Choice · Harsh Kashyap</span
+  ><span>Independent study; no affiliation or endorsement implied.</span>
+</footer>
+<div id="ui-toolbar" aria-label="Presentation controls">
+  <button id="smaller" aria-label="Decrease text size">A−</button
+  ><output id="font-label">100%</output
+  ><button id="larger" aria-label="Increase text size">A+</button
+  ><button id="edit-btn">Edit presentation</button
+  ><button id="phone">Phone</button><button id="tablet">Tablet</button
+  ><button id="desktop">Desktop</button
+  ><span id="grip" class="toolbar-grip" title="Drag toolbar" aria-hidden="true"
+    >⠿</span
+  >
+</div>
+<div id="ui-edit-bar" hidden>
+  <strong>Local presentation edits</strong
+  ><span>Study content is protected.</span
+  ><button id="source-edit">Source / styles</button
+  ><button id="save-edit">Keep</button><button id="cancel-edit">Cancel</button>
+</div>
+<dialog id="ui-editor-modal" aria-labelledby="editor-title">
+  <h2 id="editor-title">Presentation source</h2>
+  <p>Study content is read-only. Styles apply locally.</p>
+  <div class="actions">
+    <button id="content-tab">Content</button
+    ><button id="style-tab">Styles</button>
+  </div>
+  <textarea
+    id="editor-area"
+    aria-label="Presentation source"
+    rows="12"
+    readonly
+  ></textarea>
+  <div class="actions">
+    <button id="apply-source">Apply styles</button
+    ><button id="close-source">Close</button>
+  </div>
+</dialog>
+<script src="app.js" defer></script>
+<script src="presentation.js" defer></script>

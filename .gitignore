@@ -1,0 +1,9 @@
+_site/
+.venv/
+__pycache__/
+*.pyc
+sources/
+upstream/
+qa/
+data/prepared-private.json
+results/first-calls-private.jsonl

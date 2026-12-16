@@ -1,0 +1,37 @@
+<div id="ui-toolbar" aria-label="Presentation controls">
+  <button id="smaller" aria-label="Decrease text size">A−</button
+  ><output id="font-label">100%</output
+  ><button id="larger" aria-label="Increase text size">A+</button
+  ><button id="edit-btn">Edit presentation</button
+  ><button id="phone">Phone</button><button id="tablet">Tablet</button
+  ><button id="desktop">Desktop</button
+  ><span id="grip" class="toolbar-grip" title="Drag toolbar" aria-hidden="true"
+    >⠿</span
+  >
+</div>
+<div id="ui-edit-bar" hidden>
+  <strong>Local presentation edits</strong
+  ><span>Study content is protected.</span
+  ><button id="source-edit">Source / styles</button
+  ><button id="save-edit">Keep</button><button id="cancel-edit">Cancel</button>
+</div>
+<dialog id="ui-editor-modal" aria-labelledby="editor-title">
+  <h2 id="editor-title">Presentation source</h2>
+  <p>Study content is read-only. Styles apply locally.</p>
+  <div class="actions">
+    <button id="content-tab">Content</button
+    ><button id="style-tab">Styles</button>
+  </div>
+  <textarea
+    id="editor-area"
+    aria-label="Presentation source"
+    rows="12"
+    readonly
+  ></textarea>
+  <div class="actions">
+    <button id="apply-source">Apply styles</button
+    ><button id="close-source">Close</button>
+  </div>
+</dialog>
+<script src="app.js" defer></script>
+<script src="presentation.js" defer></script>
