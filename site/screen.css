@@ -670,3 +670,7 @@ header > a {
     font-size: calc(32px * var(--font-scale));
   }
 }
+
+body:has(#load-status[aria-busy="true"]) :is(#evidence, footer) {
+  visibility: hidden;
+}

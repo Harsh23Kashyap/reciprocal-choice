@@ -670,6 +670,10 @@ header > a {
     font-size: calc(32px * var(--font-scale));
   }
 }
+
+body:has(#load-status[aria-busy="true"]) :is(#evidence, footer) {
+  visibility: hidden;
+}
 </style></head><body><a class="skip" href="#review-title">Skip to review desk</a>
 <header>
   <a href="#">Reciprocal Choice</a>
@@ -698,7 +702,7 @@ header > a {
       </p>
     </aside>
   </section>
-  <div id="load-status" role="status">Checking saved evidence…</div>
+  <div id="load-status" role="status" aria-busy="true">Checking saved evidence…</div>
   <div id="load-error" class="notice" hidden>
     <p id="load-error-text"></p>
     <button id="retry">Retry evidence</button>
@@ -955,6 +959,6 @@ header > a {
     ><button id="close-source">Close</button>
   </div>
 </dialog>
-<script src="app.js?v=26625a2d81209685" defer></script>
+<script src="app.js?v=44bf808f9ccda709" defer></script>
 <script src="presentation.js?v=a5f60c38fae2a276" defer></script>
 </body></html>

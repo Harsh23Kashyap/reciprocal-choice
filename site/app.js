@@ -395,6 +395,7 @@
   }
   async function init() {
     $("load-error").hidden = true;
+    $("load-status").setAttribute("aria-busy", "true");
     $("load-status").textContent = "Checking saved evidence…";
     $("desk").hidden = true;
     try {
@@ -438,6 +439,8 @@
       $("load-error").hidden = false;
       $("load-error-text").textContent =
         `${e.message} No study controls are shown until verified evidence loads.`;
+    } finally {
+      $("load-status").setAttribute("aria-busy", "false");
     }
   }
   document.querySelectorAll("[data-split]").forEach(
