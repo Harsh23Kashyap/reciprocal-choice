@@ -248,28 +248,29 @@
     press("data-method", method);
     explain();
   }
-  function svg(inner, label) {
-    return `<svg viewBox="0 0 520 300" role="img" aria-label="${label}">${inner}</svg>`;
+  function svg(inner, label, height = 300) {
+    return `<svg viewBox="0 0 520 ${height}" role="img" aria-label="${label}">${inner}</svg>`;
   }
   function charts() {
     const colors = ["var(--blue)", "var(--muted)"],
       sels = [selector, "forward_margin"];
+    const coverageX = value => 68 + value * 4.2;
     let inner = "";
     for (const y of [0.4, 0.6, 0.8, 1])
-      inner += `<path d="M48 ${262 - (y - 0.3) * 300}H500" stroke="var(--line)"/><text x="5" y="${267 - (y - 0.3) * 300}">${Math.round(y * 100)}%</text>`;
+      inner += `<path d="M68 ${262 - (y - 0.3) * 300}H488" stroke="var(--line)"/><text x="60" y="${267 - (y - 0.3) * 300}" text-anchor="end">${Math.round(y * 100)}%</text>`;
     sels.forEach((sel, i) => {
       const curve = data.curves[split][sel],
         points = curve
           .map(
             (x) =>
-              `${48 + x.coverage * 4.4},${262 - (x.precision - 0.3) * 300}`,
+              `${coverageX(x.coverage)},${262 - (x.precision - 0.3) * 300}`,
           )
           .join(" ");
       inner += `<polyline points="${points}" fill="none" stroke="${colors[i]}" stroke-width="${i ? 2 : 3}" ${i ? 'stroke-dasharray="5 4"' : ""}/>`;
     });
-    inner += `<path d="M${48 + coverage * 4.4} 20V262" stroke="var(--blue)" stroke-dasharray="2 4"/>`;
+    inner += `<path d="M${coverageX(coverage)} 20V262" stroke="var(--blue)" stroke-dasharray="2 4"/>`;
     for (const c of [10, 50, 100])
-      inner += `<text x="${40 + c * 4.4}" y="287">${c}%</text>`;
+      inner += `<text x="${coverageX(c)}" y="292" text-anchor="middle">${c}%</text>`;
     $("curve").innerHTML =
       svg(
         inner,
@@ -280,15 +281,18 @@
       agree = all.filter((x) => x.agree),
       disagree = all.filter((x) => !x.agree);
     inner = "";
-    [agree, disagree].forEach((group, i) => {
-      const correct = group.filter((x) => x.correct).length,
-        y = 35 + i * 115;
-      inner += `<text x="10" y="${y}">${i ? "Disagree" : "Agree"} · ${group.length} questions</text><rect x="10" y="${y + 14}" width="${group.length * 0.9}" height="36" fill="var(--muted)"/><rect x="10" y="${y + 14}" width="${correct * 0.9}" height="36" fill="var(--blue)"/><text x="10" y="${y + 78}">${correct} correct / ${group.length - correct} errors (forward domain PMI)</text>`;
-    });
+    const agreementKey = [agree, disagree].map((group, index) => {
+      const correct = group.filter((row) => row.correct).length;
+      const y = 12 + index * 60;
+      inner += `<rect x="10" y="${y}" width="${group.length * 0.9}" height="36" fill="var(--muted)"/><rect x="10" y="${y}" width="${correct * 0.9}" height="36" fill="var(--blue)"/>`;
+      const label = index ? "Bottom: disagree" : "Top: agree";
+      return `<div><dt>${label}</dt><dd>${correct} correct and ${group.length - correct} errors out of ${group.length}</dd></div>`;
+    }).join("");
     $("agreement-chart").innerHTML = svg(
       inner,
       "Held-out question counts by agreement, with correct forward answers in blue and errors in gray",
-    );
+      120,
+    ) + `<dl class="agreement-key">${agreementKey}</dl>`;
   }
   function review() {
     const row = data.rows.find((x) => x.id === selected);

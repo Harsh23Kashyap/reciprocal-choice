@@ -674,3 +674,8 @@ header > a {
 body:has(#load-status[aria-busy="true"]) :is(#evidence, footer) {
   visibility: hidden;
 }
+
+#curve svg text { font-size: 24px; }
+.agreement-key { display: grid; gap: 0.625rem; font-size: 0.875rem; }
+.agreement-key dt { font-weight: 650; }
+.agreement-key dd { margin: 0; font-variant-numeric: tabular-nums; }
