@@ -397,6 +397,23 @@
       $("source-load").disabled = false;
     }
   }
+  function focusReviewDesk() {
+    if ($("desk").hidden) return;
+    const heading = $("review-title");
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest('a[href="#review-title"]')) return;
+    event.preventDefault();
+    history.replaceState(null, "", "#review-title");
+    focusReviewDesk();
+  });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#review-title") focusReviewDesk();
+  });
+
   async function init() {
     $("load-error").hidden = true;
     $("load-status").setAttribute("aria-busy", "true");
@@ -438,6 +455,11 @@
       renderQueue();
       renderCase();
       loadNote();
+      const active = document.activeElement;
+      if (location.hash === "#review-title" &&
+          (active === document.body || active.matches('a[href="#review-title"]'))) {
+        focusReviewDesk();
+      }
     } catch (e) {
       $("load-status").textContent = "Evidence unavailable";
       $("load-error").hidden = false;
